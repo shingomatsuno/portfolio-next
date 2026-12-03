@@ -204,3 +204,40 @@ html {
     cursor: pointer;
   }
 }
+
+/* 公開ポートフォリオ（ダークテーマ）での自由記述欄 */
+.tiptap.tiptap-dark {
+  color: #cbd5e1;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #ffffff;
+    font-family: var(--font-display), sans-serif;
+  }
+
+  code {
+    background-color: rgba(125, 211, 252, 0.12);
+    color: #7dd3fc;
+  }
+
+  pre {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  blockquote {
+    border-left-color: rgba(125, 211, 252, 0.5);
+  }
+
+  hr {
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+
+  a {
+    color: #7dd3fc;
+  }
+}

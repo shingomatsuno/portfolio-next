@@ -61,7 +61,24 @@ const config: Config = {
           '5': 'hsl(var(--chart-5))',
         },
       },
+      fontFamily: {
+        display: ['var(--font-display)', 'var(--font-sans)', 'sans-serif'],
+        code: ['var(--font-code)', 'ui-monospace', 'monospace'],
+      },
       keyframes: {
+        aurora: {
+          '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+          '33%': { transform: 'translate(8%, -6%) scale(1.1)' },
+          '66%': { transform: 'translate(-6%, 6%) scale(0.95)' },
+        },
+        shimmer: {
+          from: { backgroundPosition: '200% 0' },
+          to: { backgroundPosition: '-200% 0' },
+        },
+        'scroll-dot': {
+          '0%': { transform: 'translateY(0)', opacity: '1' },
+          '80%, 100%': { transform: 'translateY(14px)', opacity: '0' },
+        },
         'accordion-down': {
           from: {
             height: '0',
@@ -80,6 +97,9 @@ const config: Config = {
         },
       },
       animation: {
+        aurora: 'aurora 18s ease-in-out infinite',
+        shimmer: 'shimmer 6s linear infinite',
+        'scroll-dot': 'scroll-dot 1.8s ease-out infinite',
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
