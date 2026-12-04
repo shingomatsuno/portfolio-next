@@ -55,7 +55,7 @@ export default function Header({ profile }: { profile: Profile }) {
           href="/"
           className="flex items-center gap-2 rounded-full px-2 py-1 font-display text-base font-bold tracking-tight text-white"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-violet-500 font-code text-[11px] text-slate-950">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sky-400 font-code text-[11px] text-slate-950">
             {'</>'}
           </span>
           <span className="hidden sm:inline">Portfolio</span>

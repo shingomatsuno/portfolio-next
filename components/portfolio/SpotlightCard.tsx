@@ -3,15 +3,13 @@
 import { useRef, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-/** マウス位置に追従して光るグラスカード */
+/** グラファイトのカード。ポインタ位置にだけ淡い白の光が乗る（タッチ端末では無効） */
 export function SpotlightCard({
   children,
   className,
-  glow = 'rgba(56, 189, 248, 0.14)',
 }: {
   children: ReactNode;
   className?: string;
-  glow?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -27,16 +25,14 @@ export function SpotlightCard({
     <div
       ref={ref}
       onMouseMove={handleMove}
-      className={cn(
-        'group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-colors duration-500 hover:border-white/20',
-        className,
-      )}
+      className={cn('pf-card group relative overflow-hidden', className)}
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-200 group-hover:opacity-100 [@media(hover:none)]:hidden"
         style={{
-          background: `radial-gradient(520px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${glow}, transparent 45%)`,
+          background:
+            'radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255,255,255,0.06), transparent 45%)',
         }}
       />
       <div className="relative h-full">{children}</div>
