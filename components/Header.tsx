@@ -7,12 +7,7 @@ import { Profile } from '@/types/user';
 import { cn } from '@/lib/utils';
 
 export default function Header({ profile }: { profile: Profile }) {
-  const navItems = [
-    'About',
-    'Skills',
-    'Projects',
-    ...(profile.email ? ['Contact'] : []),
-  ];
+  const navItems = ['About', 'Skills', 'Projects', 'Contact'];
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
 

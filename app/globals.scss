@@ -277,9 +277,27 @@ html {
   letter-spacing: -0.01em;
 }
 
-/* リール：カードのスタイルはループが毎フレーム書くので transition を付けない */
-.pf-reel-track .pf-card {
-  transition: none;
+/* プロジェクトのカルーセル：縦スクロールは奪わず、横スクロール／ドラッグ／ボタンで送る */
+.pf-reel-scroller {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+  &:focus-visible {
+    outline: 1px solid var(--pf-accent);
+    outline-offset: 4px;
+  }
+}
+.pf-reel-scroller .pf-card.is-active {
+  border-color: rgba(56, 189, 248, 0.35);
 }
 .pf-tick {
   transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -296,18 +314,6 @@ html {
       background-color: var(--pf-accent);
       border-color: var(--pf-accent);
     }
-  }
-}
-/* JS が無いときはピン留めをやめて横スクロールで全部見られるようにする */
-html:not(.js) {
-  .pf-stage {
-    height: auto !important;
-  }
-  .pf-stage__pin {
-    position: static;
-    height: auto;
-    overflow-x: auto;
-    padding: 6rem 0;
   }
 }
 

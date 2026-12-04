@@ -4,7 +4,7 @@ import {
   Code2,
   FileText,
   Github,
-  Mail,
+  MessageSquare,
 } from 'lucide-react';
 import Header from '@/components/Header';
 import { MarqueeSkills } from '@/components/MarqueeSkills';
@@ -29,6 +29,10 @@ import { CountUp } from './portfolio/CountUp';
 import { ProjectsReel, type ReelProject } from './portfolio/ProjectsReel';
 
 const GROUND = '#05070c';
+
+/** お問い合わせは Google フォームで受け付ける */
+const CONTACT_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLScK51LgoNddk26IK543mMAShFs0fW29VBz82Zx1M851mKyuUA/viewform';
 
 /** 背景：インクの地 + 上部だけの細いグリッド + アクセント色の淡い光 1 つ + 粒子 */
 function Backdrop() {
@@ -113,9 +117,9 @@ export const PortfolioPage = async ({ username }: { username: string }) => {
 
           <h1
             aria-label={profile.name}
-            className="mt-6 font-display font-bold leading-[0.95] tracking-[-0.04em] text-white md:mt-8"
+            className="mt-6 font-display text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-white md:mt-8"
           >
-            <FitText maxVh={34}>
+            <span className="inline-block whitespace-nowrap">
               {nameChars.map((c, i) => (
                 <span key={i} className="pf-rise" aria-hidden>
                   <span style={{ ['--i' as string]: i }}>
@@ -123,7 +127,7 @@ export const PortfolioPage = async ({ username }: { username: string }) => {
                   </span>
                 </span>
               ))}
-            </FitText>
+            </span>
           </h1>
 
           <div className="mt-8 grid gap-8 border-t border-white/10 pt-8 md:mt-10 md:grid-cols-12 md:gap-6">
@@ -159,14 +163,12 @@ export const PortfolioPage = async ({ username }: { username: string }) => {
                   プロジェクトを見る
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
-                {profile.email && (
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/[0.15] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/[0.06]"
-                  >
-                    お問い合わせ
-                  </a>
-                )}
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.15] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/[0.06]"
+                >
+                  お問い合わせ
+                </a>
               </div>
             </div>
           </div>
@@ -378,68 +380,70 @@ export const PortfolioPage = async ({ username }: { username: string }) => {
       )}
 
       {/* ───────────── Contact ───────────── */}
-      {profile.email && (
-        <section id="contact" className="px-6 pb-16 pt-24 md:pt-36">
-          <div className="mx-auto w-full max-w-6xl">
-            <Reveal>
-              <p className="mb-5 flex items-center gap-3 font-code text-[11px] uppercase tracking-[0.2em] text-slate-500">
-                <span className="text-sky-400">04</span>
-                <span className="h-px w-10 bg-white/[0.15]" />
-                <span>Contact</span>
-              </p>
-              <p className="max-w-xl text-sm leading-relaxed text-slate-400 md:text-[15px]">
-                プロジェクトのご相談や質問がありましたら、お気軽にご連絡ください
-              </p>
-            </Reveal>
+      <section id="contact" className="px-6 pb-16 pt-24 md:pt-36">
+        <div className="mx-auto w-full max-w-6xl">
+          <Reveal>
+            <p className="mb-5 flex items-center gap-3 font-code text-[11px] uppercase tracking-[0.2em] text-slate-500">
+              <span className="text-sky-400">04</span>
+              <span className="h-px w-10 bg-white/[0.15]" />
+              <span>Contact</span>
+            </p>
+            <p className="max-w-xl text-sm leading-relaxed text-slate-400 md:text-[15px]">
+              プロジェクトのご相談や質問がありましたら、お気軽にご連絡ください
+            </p>
+          </Reveal>
 
-            <Reveal index={1}>
-              <a
-                href={`mailto:${profile.email}`}
-                aria-label="メールを送る"
-                className="group mt-8 block font-display font-bold leading-[0.9] tracking-[-0.045em] text-white"
-              >
-                <FitText>
-                  <span className="transition-colors duration-200 group-hover:text-slate-400">
-                    Get in{' '}
-                  </span>
-                  <em className="pf-serif pr-[0.06em] text-sky-300">touch</em>
-                  <span className="text-sky-400">.</span>
-                </FitText>
-              </a>
-            </Reveal>
+          <Reveal index={1}>
+            <a
+              href={CONTACT_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="お問い合わせフォームを開く（新しいタブ）"
+              className="group mt-8 block font-display font-bold leading-[0.9] tracking-[-0.045em] text-white"
+            >
+              <FitText>
+                <span className="transition-colors duration-200 group-hover:text-slate-400">
+                  Get in{' '}
+                </span>
+                <em className="pf-serif pr-[0.06em] text-sky-300">touch</em>
+                <span className="text-sky-400">.</span>
+              </FitText>
+            </a>
+          </Reveal>
 
-            <Reveal index={2}>
-              <div className="mt-10 flex flex-col gap-6 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between">
-                <p className="break-all font-code text-xs tracking-[0.08em] text-slate-400">
-                  {profile.email}
-                </p>
-                <div className="flex flex-wrap gap-3">
+          <Reveal index={2}>
+            <div className="mt-10 flex flex-col gap-6 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between">
+              <p className="font-code text-xs tracking-[0.08em] text-slate-400">
+                Google フォームが新しいタブで開きます
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={CONTACT_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <MessageSquare className="h-4 w-4" />
+                  フォームで問い合わせる
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+                {profile.github_url && (
                   <a
-                    href={`mailto:${profile.email}`}
-                    className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition-transform duration-200 hover:-translate-y-0.5"
+                    href={profile.github_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 rounded-full border border-white/[0.15] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/[0.06]"
                   >
-                    <Mail className="h-4 w-4" />
-                    メールを送る
-                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    <Github className="h-4 w-4" />
+                    GitHub
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
-                  {profile.github_url && (
-                    <a
-                      href={profile.github_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 rounded-full border border-white/[0.15] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/[0.06]"
-                    >
-                      <Github className="h-4 w-4" />
-                      GitHub
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
-                  )}
-                </div>
+                )}
               </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       <footer className="px-6 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 font-code text-[11px] uppercase tracking-[0.14em] text-slate-600 sm:flex-row">
